@@ -1,0 +1,28 @@
+This Spring Boot application acts as both a producer and a consumer, demonstrating
+RabbitMQ integration using Topic Exchange with separate queues for
+plain text and JSON messages.
+
+***************************Steps to Run the Project***************************
+Run below docker command to pull the RabbitMQ image and to run it in container
+docker run --rm -it -p 15672:15672 -p 5672:5672 rabbitmq:3.12.4-management
+
+Once above command is run, we should be able to access RabbitMQ UI with below URL :
+http://localhost:15672/
+
+***************************Steps to Run the Project***************************
+
+Curls :
+RabbitMQ Simple Message Producer :
+curl --location 'http://localhost:9091/spring-rabbitMQ-application/v1/publish?message=Test%20Demo%20message%20'
+
+RabbitMQ JSON Message Producer :
+curl --location 'http://localhost:9091/spring-rabbitMQ-application/v1/publish' \
+--data '{
+    "id" : 1,
+    "firstName" : "Jakil",
+    "lastName" : "Syed"
+}'
+
+
+
+Resources used to implements : https://www.javatodev.com/how-to-use-rabbitmq-with-spring-boot-rest-api/

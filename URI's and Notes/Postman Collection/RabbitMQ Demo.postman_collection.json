@@ -1,0 +1,135 @@
+{
+    "info": {
+        "name": "RabbitMQ Demo",
+        "_postman_id": "fe6ce9bb-9ffd-451c-8558-8eae06060538",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "RabbitMQ Simple Message Producer",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            ""
+                        ]
+                    }
+                },
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            ""
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "url": {
+                    "raw": "http://localhost:9091/spring-rabbitMQ-application/v1/publish?message=Test Demo message ",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "9091",
+                    "path": [
+                        "spring-rabbitMQ-application",
+                        "v1",
+                        "publish"
+                    ],
+                    "query": [
+                        {
+                            "key": "message",
+                            "value": "Test Demo message "
+                        }
+                    ]
+                },
+                "method": "GET",
+                "header": [],
+                "auth": {
+                    "type": "noauth"
+                }
+            },
+            "response": [],
+            "protocolProfileBehavior": {}
+        },
+        {
+            "name": "RabbitMQ Json Message Producer",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            ""
+                        ]
+                    }
+                },
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            ""
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "url": {
+                    "raw": "http://localhost:9091/spring-rabbitMQ-application/v1/publish",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "9091",
+                    "path": [
+                        "spring-rabbitMQ-application",
+                        "v1",
+                        "publish"
+                    ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\r\n    \"id\" : 1,\r\n    \"firstName\" : \"Jakil\",\r\n    \"lastName\" : \"Syed\"\r\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "auth": {
+                    "type": "noauth"
+                }
+            },
+            "response": [],
+            "protocolProfileBehavior": {}
+        }
+    ],
+    "event": [
+        {
+            "listen": "prerequest",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        },
+        {
+            "listen": "test",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        }
+    ],
+    "variable": []
+}

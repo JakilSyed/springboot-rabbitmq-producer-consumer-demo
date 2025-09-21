@@ -1,0 +1,21 @@
+package com.jakil.rabbitmq.spring_boot_api_with_rabbitmq.service;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.stereotype.Service;
+
+@Service
+public class RabbitMQConsumer {
+    private static final Logger log = LoggerFactory.getLogger(RabbitMQConsumer.class);
+
+
+    @RabbitListener(queues = {"${rabbitmq.queue.name}"})
+    public void consume(String message) {
+        log.info("Inside RabbitMQConsumer::Consume");
+        log.info(String.format("Received message -> %s", message));
+
+    }
+}
+
+
